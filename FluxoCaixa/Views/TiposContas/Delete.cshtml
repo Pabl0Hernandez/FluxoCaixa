@@ -1,0 +1,53 @@
+﻿@model FluxoCaixa.Models.TipoConta
+
+@{
+	ViewData["Title"] = "Excluir Tipo de Conta";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+	<div class="card shadow-lg border-0 p-4 rounded-4" style="max-width: 650px; width: 100%;">
+
+		<h2 class="fw-bold text-center mb-4 text-danger">
+			<i class="bi bi-trash-fill"></i> Excluir Tipo de Conta
+		</h2>
+
+		<p class="text-center text-muted mb-4">
+			Tem certeza que deseja excluir este registro?
+		</p>
+
+		<div class="mb-4">
+			<dl class="row">
+
+				<dt class="col-sm-4 fw-semibold">
+					@Html.DisplayNameFor(model => model.Nome)
+				</dt>
+				<dd class="col-sm-8">
+					@Html.DisplayFor(model => model.Nome)
+				</dd>
+
+				<dt class="col-sm-4 fw-semibold">
+					@Html.DisplayNameFor(model => model.Tipo)
+				</dt>
+				<dd class="col-sm-8">
+					@Html.DisplayFor(model => model.Tipo)
+				</dd>
+
+			</dl>
+		</div>
+
+		<form asp-action="Delete" class="d-flex justify-content-between">
+
+			<input type="hidden" asp-for="TipoContaId" />
+
+			<a asp-action="Index" class="btn btn-secondary btn-lg">
+				<i class="bi bi-arrow-left"></i> Voltar
+			</a>
+
+			<button type="submit" class="btn btn-danger btn-lg px-4">
+				<i class="bi bi-trash"></i> Deletar
+			</button>
+
+		</form>
+
+	</div>
+</div>

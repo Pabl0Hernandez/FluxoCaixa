@@ -1,0 +1,69 @@
+﻿@model FluxoCaixa.Models.Conta
+
+@{
+	ViewData["Title"] = "Editar Conta";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+	<div class="card shadow-lg border-0 p-4 rounded-4" style="max-width: 650px; width: 100%;">
+
+		<h2 class="fw-bold text-center mb-4 text-primary">
+			<i class="bi bi-pencil-square"></i> Editar Conta
+		</h2>
+
+		<form asp-action="Edit">
+			<input type="hidden" asp-for="ContaId" />
+
+			<div asp-validation-summary="ModelOnly" class="alert alert-danger d-none"></div>
+
+			<div class="mb-3">
+				<label asp-for="Nome" class="form-label fw-semibold"></label>
+				<input asp-for="Nome" class="form-control form-control-lg" placeholder="Ex: Luz, Água, Internet" />
+				<span asp-validation-for="Nome" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Valor" class="form-label fw-semibold"></label>
+				<input asp-for="Valor" class="form-control form-control-lg" placeholder="Ex: 150.00" />
+				<span asp-validation-for="Valor" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="DataVencimento" class="form-label fw-semibold"></label>
+				<input asp-for="DataVencimento" class="form-control form-control-lg" type="date" />
+				<span asp-validation-for="DataVencimento" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Pago" class="form-label fw-semibold"></label>
+				<select asp-for="Pago" class="form-control form-control-lg">
+					<option value="true">Pago</option>
+					<option value="false">Pendente</option>
+				</select>
+				<span asp-validation-for="Pago" class="text-danger"></span>
+			</div>
+
+			<div class="mb-4">
+				<label asp-for="TipoContaId" class="form-label fw-semibold"></label>
+				<select asp-for="TipoContaId" class="form-control form-control-lg" asp-items="ViewBag.TipoContaId"></select>
+				<span asp-validation-for="TipoContaId" class="text-danger"></span>
+			</div>
+
+			<div class="d-flex justify-content-between">
+				<a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+					<i class="bi bi-arrow-left"></i> Voltar
+				</a>
+				<button type="submit" class="btn btn-primary btn-lg px-4">
+					<i class="bi bi-check-lg"></i> Salvar
+				</button>
+			</div>
+
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

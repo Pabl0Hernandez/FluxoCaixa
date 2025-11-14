@@ -1,0 +1,48 @@
+﻿@model FluxoCaixa.Models.TipoConta
+
+@{
+	ViewData["Title"] = "Detalhes do Tipo de Conta";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+	<div class="card shadow-lg border-0 p-4 rounded-4" style="max-width: 650px; width: 100%;">
+
+		<h2 class="fw-bold text-center mb-4 text-primary">
+			<i class="bi bi-card-list"></i> Detalhes do Tipo de Conta
+		</h2>
+
+		<div class="mb-4">
+			<dl class="row">
+
+				<dt class="col-sm-4 fw-semibold">
+					@Html.DisplayNameFor(model => model.Nome)
+				</dt>
+				<dd class="col-sm-8">
+					@Html.DisplayFor(model => model.Nome)
+				</dd>
+
+				<dt class="col-sm-4 fw-semibold">
+					@Html.DisplayNameFor(model => model.Tipo)
+				</dt>
+				<dd class="col-sm-8">
+					@Html.DisplayFor(model => model.Tipo)
+				</dd>
+
+			</dl>
+		</div>
+
+		<div class="d-flex justify-content-between">
+
+			<a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+				<i class="bi bi-arrow-left"></i> Voltar
+			</a>
+
+			<a asp-action="Edit" asp-route-id="@Model?.TipoContaId"
+			   class="btn btn-primary btn-lg px-4">
+				<i class="bi bi-pencil-square"></i> Editar
+			</a>
+
+		</div>
+
+	</div>
+</div>

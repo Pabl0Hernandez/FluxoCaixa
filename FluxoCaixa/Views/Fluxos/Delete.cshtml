@@ -1,0 +1,51 @@
+﻿@model FluxoCaixa.Models.Fluxo
+
+@{
+	ViewData["Title"] = "Excluir Fluxo";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+	<div class="card shadow-lg border-0 p-4 rounded-4" style="max-width: 650px; width: 100%;">
+
+		<h2 class="fw-bold text-center mb-4 text-danger">
+			<i class="bi bi-trash-fill"></i> Excluir Fluxo
+		</h2>
+
+		<p class="text-center text-muted mb-4">
+			Tem certeza que deseja excluir este registro?
+		</p>
+
+		<div class="mb-4">
+			<dl class="row">
+
+				<dt class="col-sm-4 fw-semibold">Data Movimentação</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.DataMovimentacao)</dd>
+
+				<dt class="col-sm-4 fw-semibold">Conta Financeira</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.ContaFinanceira.Nome)</dd>
+
+				<dt class="col-sm-4 fw-semibold">Conta</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.Conta.Nome)</dd>
+
+				<dt class="col-sm-4 fw-semibold">Usuário</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.Usuario.Id)</dd>
+
+			</dl>
+		</div>
+
+		<form asp-action="Delete" class="d-flex justify-content-between">
+
+			<input type="hidden" asp-for="FluxoId" />
+
+			<a asp-action="Index" class="btn btn-secondary btn-lg">
+				<i class="bi bi-arrow-left"></i> Voltar
+			</a>
+
+			<button type="submit" class="btn btn-danger btn-lg px-4">
+				<i class="bi bi-trash"></i> Deletar
+			</button>
+
+		</form>
+
+	</div>
+</div>

@@ -1,0 +1,57 @@
+﻿@model FluxoCaixa.Models.ContaFinanceira
+
+@{
+	ViewData["Title"] = "Excluir Conta Financeira";
+}
+
+<div class="container mt-4">
+
+	<h1 class="display-6 text-danger mb-3">
+		<i class="bi bi-trash-fill"></i> Excluir Conta Financeira
+	</h1>
+
+	<div class="alert alert-warning border-0 shadow-sm">
+		<h4 class="alert-heading">
+			<i class="bi bi-exclamation-triangle-fill"></i> Tem certeza que deseja excluir?
+		</h4>
+		<p>Esta ação não pode ser desfeita.</p>
+	</div>
+
+	<div class="card shadow-sm border-0 mb-4">
+		<div class="card-body">
+
+			<h5 class="text-secondary mb-3">Informações da Conta</h5>
+			<hr />
+
+			<dl class="row">
+				<dt class="col-sm-3 fw-bold">
+					@Html.DisplayNameFor(model => model.Nome)
+				</dt>
+				<dd class="col-sm-9">
+					@Html.DisplayFor(model => model.Nome)
+				</dd>
+
+				<dt class="col-sm-3 fw-bold">
+					@Html.DisplayNameFor(model => model.Saldo)
+				</dt>
+				<dd class="col-sm-9">
+					@Html.DisplayFor(model => model.Saldo)
+				</dd>
+			</dl>
+
+		</div>
+	</div>
+
+	<form asp-action="Delete" class="d-inline">
+		<input type="hidden" asp-for="ContaFinanceiraId" />
+
+		<button type="submit" class="btn btn-danger me-2">
+			<i class="bi bi-trash"></i> Excluir
+		</button>
+	</form>
+
+	<a asp-action="Index" class="btn btn-secondary">
+		<i class="bi bi-arrow-left"></i> Voltar para a Lista
+	</a>
+
+</div>

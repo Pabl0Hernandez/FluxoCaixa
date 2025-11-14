@@ -1,0 +1,68 @@
+﻿@model FluxoCaixa.Models.Fluxo
+
+@{
+	ViewData["Title"] = "Editar Fluxo";
+}
+
+<div class="container mt-4">
+
+	<h1 class="display-6 mb-3 text-primary">
+		<i class="bi bi-pencil-square"></i> Editar Fluxo
+	</h1>
+
+	<div class="card shadow-sm border-0">
+		<div class="card-body">
+
+			<h5 class="text-secondary mb-3">Informações do Fluxo</h5>
+			<hr />
+
+			<form asp-action="Edit">
+
+				<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+				<input type="hidden" asp-for="FluxoId" />
+
+				<div class="mb-3">
+					<label asp-for="DataMovimentacao" class="form-label fw-semibold"></label>
+					<input asp-for="DataMovimentacao" class="form-control" />
+					<span asp-validation-for="DataMovimentacao" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="ContaFinanceiraId" class="form-label fw-semibold"></label>
+					<select asp-for="ContaFinanceiraId" class="form-select" asp-items="ViewBag.ContaFinanceiraId"></select>
+					<span asp-validation-for="ContaFinanceiraId" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="ContaId" class="form-label fw-semibold"></label>
+					<select asp-for="ContaId" class="form-select" asp-items="ViewBag.ContaId"></select>
+					<span asp-validation-for="ContaId" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="UsuarioId" class="form-label fw-semibold"></label>
+					<select asp-for="UsuarioId" class="form-select" asp-items="ViewBag.UsuarioId"></select>
+					<span asp-validation-for="UsuarioId" class="text-danger"></span>
+				</div>
+
+				<button type="submit" class="btn btn-success">
+					<i class="bi bi-check2-circle"></i> Salvar
+				</button>
+
+				<a asp-action="Index" class="btn btn-secondary ms-2">
+					<i class="bi bi-arrow-left"></i> Voltar
+				</a>
+
+			</form>
+
+		</div>
+	</div>
+
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

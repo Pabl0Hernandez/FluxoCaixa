@@ -1,0 +1,64 @@
+﻿@model FluxoCaixa.Models.Conta
+
+@{
+	ViewData["Title"] = "Detalhes da Conta";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+	<div class="card shadow-lg border-0 p-4 rounded-4" style="max-width: 650px; width: 100%;">
+
+		<h2 class="fw-bold text-center mb-4 text-primary">
+			<i class="bi bi-info-circle"></i> Detalhes da Conta
+		</h2>
+
+		<dl class="row">
+
+			<dt class="col-sm-4 fw-semibold text-muted mb-2">
+				@Html.DisplayNameFor(model => model.Nome)
+			</dt>
+			<dd class="col-sm-8 mb-3">
+				<span class="fs-5">@Html.DisplayFor(model => model.Nome)</span>
+			</dd>
+
+			<dt class="col-sm-4 fw-semibold text-muted mb-2">
+				@Html.DisplayNameFor(model => model.Valor)
+			</dt>
+			<dd class="col-sm-8 mb-3">
+				<span class="fs-5">@Html.DisplayFor(model => model.Valor)</span>
+			</dd>
+
+			<dt class="col-sm-4 fw-semibold text-muted mb-2">
+				@Html.DisplayNameFor(model => model.DataVencimento)
+			</dt>
+			<dd class="col-sm-8 mb-3">
+				<span class="fs-5">@Html.DisplayFor(model => model.DataVencimento)</span>
+			</dd>
+
+			<dt class="col-sm-4 fw-semibold text-muted mb-2">
+				@Html.DisplayNameFor(model => model.Pago)
+			</dt>
+			<dd class="col-sm-8 mb-3">
+				<span class="fs-5">@Html.DisplayFor(model => model.Pago)</span>
+			</dd>
+
+			<dt class="col-sm-4 fw-semibold text-muted mb-2">
+				@Html.DisplayNameFor(model => model.TipoConta)
+			</dt>
+			<dd class="col-sm-8 mb-3">
+				<span class="fs-5">@Html.DisplayFor(model => model.TipoConta.Nome)</span>
+			</dd>
+
+		</dl>
+
+		<div class="d-flex justify-content-between mt-4">
+			<a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+				<i class="bi bi-arrow-left"></i> Voltar
+			</a>
+
+			<a asp-action="Edit" asp-route-id="@Model?.ContaId" class="btn btn-primary btn-lg px-4">
+				<i class="bi bi-pencil-square"></i> Editar
+			</a>
+		</div>
+
+	</div>
+</div>

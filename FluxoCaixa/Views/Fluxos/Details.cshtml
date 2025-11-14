@@ -1,0 +1,48 @@
+﻿@model FluxoCaixa.Models.Fluxo
+
+@{
+	ViewData["Title"] = "Detalhes do Fluxo";
+}
+
+<div class="container mt-4">
+
+	<h1 class="display-6 text-primary mb-3">
+		<i class="bi bi-info-circle"></i> Detalhes do Fluxo
+	</h1>
+
+	<div class="card shadow-sm border-0 rounded-4">
+		<div class="card-body">
+
+			<h5 class="text-secondary mb-3">Informações</h5>
+			<hr />
+
+			<dl class="row mb-0">
+
+				<dt class="col-sm-3 fw-semibold">Data da Movimentação</dt>
+				<dd class="col-sm-9">@Html.DisplayFor(model => model.DataMovimentacao)</dd>
+
+				<dt class="col-sm-3 fw-semibold">Conta Financeira</dt>
+				<dd class="col-sm-9">@Html.DisplayFor(model => model.ContaFinanceira.Nome)</dd>
+
+				<dt class="col-sm-3 fw-semibold">Conta</dt>
+				<dd class="col-sm-9">@Html.DisplayFor(model => model.Conta.Nome)</dd>
+
+				<dt class="col-sm-3 fw-semibold">Usuário</dt>
+				<dd class="col-sm-9">@Html.DisplayFor(model => model.Usuario.Id)</dd>
+
+			</dl>
+
+		</div>
+	</div>
+
+	<div class="mt-3 d-flex gap-2">
+		<a asp-action="Edit" asp-route-id="@Model?.FluxoId" class="btn btn-primary">
+			<i class="bi bi-pencil"></i> Editar
+		</a>
+
+		<a asp-action="Index" class="btn btn-secondary">
+			<i class="bi bi-arrow-left"></i> Voltar
+		</a>
+	</div>
+
+</div>
